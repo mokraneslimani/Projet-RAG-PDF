@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG PDF Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow-a"></div>
+  <div class="bg-glow bg-glow-b"></div>
+
+  <main class="layout">
+    <header class="hero panel">
+      <p class="eyebrow">RAG PIPELINE</p>
+      <h1>Assistant PDF</h1>
+      <p class="subtitle">Upload ton document, pose une question, et récupère une réponse avec les meilleurs chunks.</p>
+    </header>
+
+    {% if error %}
+      <section class="panel alert">{{ error }}</section>
+    {% endif %}
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Uploader un PDF</h2>
+        <form id="uploadForm" method="post" action="/upload" enctype="multipart/form-data">
+          <label id="dropzone" class="dropzone" for="fileInput">
+            <span class="dropzone-title">Dépose ton PDF ici</span>
+            <span class="dropzone-sub">ou clique pour sélectionner un fichier</span>
+          </label>
+          <input id="fileInput" type="file" name="file" accept="application/pdf" hidden>
+          <div class="row-inline">
+            <button class="btn btn-primary" type="submit">Uploader</button>
+            <span id="fileName" class="muted"></span>
+          </div>
+        </form>
+      </article>
+
+      <article class="panel">
+        <h2>État</h2>
+        {% if pdf_path %}
+          <div class="status-list">
+            <span class="badge badge-ok">PDF chargé</span>
+            <code class="path">{{ pdf_path }}</code>
+            {% if n_chunks %}
+              <span class="badge badge-neutral">{{ n_chunks }} chunks</span>
+            {% endif %}
+          </div>
+        {% else %}
+          <p class="muted">Aucun PDF uploadé pour l’instant.</p>
+        {% endif %}
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Poser une question</h2>
+      <form id="askForm" method="post" action="/ask" class="ask-form">
+        <input type="hidden" name="pdf_path" value="{{ pdf_path }}">
+        <label for="question" class="label">Question</label>
+        <textarea id="question" name="question" rows="4" placeholder="Ex: Peut-on prêter de l’argent à un autre joueur ?">{{ question }}</textarea>
+        <label class="checkline">
+          <input type="checkbox" name="show_chunks" id="showChunks" checked>
+          <span>Afficher les top chunks</span>
+        </label>
+        <button class="btn btn-dark" type="submit">Répondre</button>
+      </form>
+    </section>
+
+    {% if answer %}
+      <section class="panel">
+        <h2>Réponse</h2>
+        <pre class="text-block">{{ answer }}</pre>
+      </section>
+    {% endif %}
+
+    {% if chunks and chunks|length > 0 %}
+      <section class="panel">
+        <h2>Top chunks</h2>
+        <div class="chunk-list">
+          {% for c in chunks %}
+            <details class="chunk-item">
+              <summary>
+                <span class="chunk-rank">Rank #{{ loop.index }}</span>
+                <span class="chunk-meta">score {{ c.score }} | vec {{ c.score_vec }} | bm25 {{ c.score_bm25 }}</span>
+                <span class="chunk-meta">page {{ c.page }} chunk {{ c.chunk_id }}</span>
+              </summary>
+              <pre class="text-block">{{ c.text }}</pre>
+            </details>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </main>
+
+  <div id="loadingOverlay" class="loading-overlay" aria-live="polite" aria-hidden="true">
+    <div class="loading-card" role="status">
+      <div class="spinner-ring"></div>
+      <p id="loadingText" class="loading-text">Traitement en cours...</p>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
