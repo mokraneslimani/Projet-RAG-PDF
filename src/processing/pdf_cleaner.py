@@ -87,36 +87,6 @@ def filtrer_bruit_pagination(lignes: list[str], bruit_recurrent: set[str]) -> li
     return lignes_filtrees
 
 
-def fusionner_titres(lignes: list[str], max_titre: int = 60) -> list[str]:
-    """Fusionne un titre court avec sa première ligne de texte suivante."""
-    lignes_fusionnees = []
-    i = 0
-    while i < len(lignes):
-        ligne = lignes[i].strip()
-
-        est_titre = (
-            ligne != ""
-            and len(ligne) < max_titre
-            and not ligne.endswith((".", ":", "?", "!"))
-        )
-
-        if est_titre and i + 1 < len(lignes):
-            j = i + 1
-            while j < len(lignes) and lignes[j].strip() == "":
-                j += 1
-
-            if j < len(lignes):
-                texte = lignes[j].strip()
-                lignes_fusionnees.append(f"{ligne} : {texte}")
-                i = j + 1
-                continue
-
-        lignes_fusionnees.append(lignes[i])
-        i += 1
-
-    return lignes_fusionnees
-
-
 def lignes_vers_texte(lignes: list[str]) -> str:
     """Recompose le texte à partir d'une liste de lignes."""
     return "\n".join(lignes).strip("\n")

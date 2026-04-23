@@ -23,9 +23,9 @@ pipeline = PipelineRAG()
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request):
     return templates.TemplateResponse(
+        request,
         "index.html",
         {
-            "request": request,
             "pdf_path": "",
             "question": "",
             "answer": None,
@@ -58,9 +58,9 @@ async def upload_pdf(request: Request, file: UploadFile = File(...)):
         error = str(e)
 
     return templates.TemplateResponse(
+        request,
         "index.html",
         {
-            "request": request,
             "pdf_path": saved_path,
             "question": "",
             "answer": None,
@@ -119,9 +119,9 @@ def ask(request: Request, pdf_path: str = Form(...), question: str = Form(...), 
         error = str(e)
 
     return templates.TemplateResponse(
+        request,
         "index.html",
         {
-            "request": request,
             "pdf_path": pdf_path,
             "question": question,
             "answer": answer,
@@ -130,3 +130,9 @@ def ask(request: Request, pdf_path: str = Form(...), question: str = Form(...), 
             "error": error,
         },
     )
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run("app_fastapi:app", host=config.HOST, port=config.PORT, reload=True)

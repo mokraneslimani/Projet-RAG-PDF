@@ -37,7 +37,6 @@ mini-projet/
 |- src/indexing/chunking_recursive.py    # Chunking recursif
 |- src/llm/LLM.py                        # Appel Gemini
 |- config.py              # Parametres centralises
-|- doctest.py             # Script CLI de test manuel de la pipeline
 |- templates/index.html   # UI Jinja2
 |- static/css/app.css     # Styles
 |- static/js/app.js       # Interactions front (drag/drop, spinner)
@@ -96,12 +95,12 @@ UI server-side (Jinja2) avec:
 
 Tous les parametres centraux sont dans `config.py`:
 
-- `CHEMIN_PDF`
 - `TAILLE_CHUNK`
 - `CHEVAUCHEMENT_CHUNK`
 - `ALPHA_HYBRIDE`
 - `N_TOP_RESULTATS`
-- `GEMINI_API_KEY` (variable d'environnement recommandee)
+- `HOST`
+- `PORT`
 
 ## Installation
 
@@ -130,19 +129,17 @@ Windows persistant:
 setx GEMINI_API_KEY "votre_cle_api"
 ```
 
+Autre option: creer un fichier `.env` a partir de `.env.example`.
+
 ## Lancer l'application web
 
 ```bash
-uvicorn app_fastapi:app --reload
+python app_fastapi.py
 ```
 
 Puis ouvrir:
 
 `http://127.0.0.1:8000`
-
-Alternative Windows:
-
-- lancer `run_app.bat`
 
 ## Utilisation (web)
 
@@ -150,11 +147,3 @@ Alternative Windows:
 2. Poser une question.
 3. Lire la reponse.
 4. Activer "Afficher les top chunks" pour inspecter le retrieval.
-
-## Script CLI
-
-`doctest.py` permet de tester la pipeline en terminal (mode interactif question/reponse).
-
-```bash
-python doctest.py
-```

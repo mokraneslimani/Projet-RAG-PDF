@@ -1,0 +1,21 @@
+# Web
+fastapi
+uvicorn
+jinja2
+python-multipart
+python-dotenv
+
+# PDF / traitement
+pymupdf
+langchain-text-splitters
+
+# Recherche / ML
+rank-bm25
+sentence-transformers
+numpy
+
+# LLM
+google-generativeai
+
+# Tests
+pytest
