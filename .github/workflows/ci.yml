@@ -27,3 +27,23 @@ jobs:
 
       - name: Lancer les tests
         run: python -m pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Construire l'image Docker
+        run: docker build -t mini-projet-rag .
+
+  compose:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Vérifier docker-compose
+        run: docker compose config
