@@ -12,15 +12,15 @@ def test_home_returns_200():
     assert response.status_code == 200
 
 
-def test_ask_without_pdf_shows_error():
+def test_ask_with_missing_pdf_shows_error():
     response = client.post(
         "/ask",
         data={
-            "pdf_path": "",
+            "pdf_path": "missing.pdf",
             "question": "Quelle est la reponse ?",
             "show_chunks": "on",
         },
     )
 
     assert response.status_code == 200
-    assert "Tu dois d'abord uploader un PDF." in response.text
+    assert "PDF introuvable" in response.text
